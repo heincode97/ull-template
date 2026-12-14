@@ -1057,13 +1057,8 @@ function ProjectDetail({ path }: { path: string }) {
   return (
     <Shell path={path}>
       <div className="project-detail-page">
-        <section
-          className="project-detail-hero"
-          style={{
-            backgroundImage: `linear-gradient(90deg,rgba(35,8,21,.9) 0%,rgba(35,8,21,.56) 52%,rgba(35,8,21,.08) 100%),url('${images.road}')`,
-          }}
-        >
-          <div className="container project-detail-hero-content">
+        <section className="project-dossier">
+          <div className="container">
             <div className="breadcrumbs">
               <Link to="/">HOME</Link>
               <span>/</span>
@@ -1071,15 +1066,29 @@ function ProjectDetail({ path }: { path: string }) {
               <span>/</span>
               <span>REGIONAL ROAD IMPROVEMENT WORKS</span>
             </div>
-            <Eyebrow light>PROJECT FEATURE</Eyebrow>
-            <h1>Regional Road Improvement Works</h1>
-            <p>
-              A coordinated road infrastructure project bringing together earthworks, drainage,
-              pavement and quality control.
-            </p>
+            <div className="project-dossier-header">
+              <div className="project-dossier-copy">
+                <Eyebrow>PROJECT CASE STUDY</Eyebrow>
+                <h1>Regional Road Improvement Works</h1>
+                <p>
+                  A coordinated road infrastructure project bringing together earthworks, drainage,
+                  pavement and quality control.
+                </p>
+                <Link to="/projects" className="project-back-link">
+                  Explore all projects <Icon size={16} />
+                </Link>
+              </div>
+              <figure className="project-cover">
+                <img src={images.road} alt="Road improvement works in progress" />
+                <figcaption>
+                  <span>01</span>
+                  <span>Roads &amp; Highways</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </section>
-        <section className="project-facts" aria-label="Project information">
+        <section className="project-facts project-facts-dark" aria-label="Project information">
           <div className="container project-facts-grid">
             {[
               ["Category", "Roads & Highways"],
@@ -1098,7 +1107,8 @@ function ProjectDetail({ path }: { path: string }) {
         <section className="section project-overview">
           <div className="container detail-grid">
             <div className="project-story">
-              <SectionHead label="PROJECT OVERVIEW" title="Building a more dependable route." />
+              <Eyebrow>PROJECT OVERVIEW</Eyebrow>
+              <h2>Building a more dependable route.</h2>
               <p className="lead">
                 This reusable project profile is ready for approved project narrative, objectives
                 and scope information.
@@ -1110,9 +1120,11 @@ function ProjectDetail({ path }: { path: string }) {
               </p>
             </div>
             <aside className="project-scope-card">
-              <Eyebrow>DELIVERY SCOPE</Eyebrow>
-              <h3>Work across the route.</h3>
-              <ul className="check-list">
+              <div className="project-scope-heading">
+                <Eyebrow>DELIVERY SCOPE</Eyebrow>
+                <h3>Work across the route.</h3>
+              </div>
+              <ul className="project-scope-list">
                 <li>Survey and site preparation</li>
                 <li>Earthworks and road formation</li>
                 <li>Drainage and associated structures</li>
