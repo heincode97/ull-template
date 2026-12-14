@@ -1056,62 +1056,83 @@ function Projects({ path, preset = "All Projects" }: { path: string; preset?: st
 function ProjectDetail({ path }: { path: string }) {
   return (
     <Shell path={path}>
-      <Hero
-        title="Regional Road Improvement Works"
-        parent="Projects"
-        image={images.road}
-        intro="A coordinated road infrastructure project bringing together earthworks, drainage, pavement and quality control."
-      />
-      <section className="section">
-        <div className="container detail-grid">
-          <div>
-            <SectionHead label="PROJECT OVERVIEW" title="Building a more dependable route." />
-            <p className="lead">
-              This reusable project profile is ready for approved project narrative, objectives and
-              scope information.
-            </p>
+      <div className="project-detail-page">
+        <section
+          className="project-detail-hero"
+          style={{
+            backgroundImage: `linear-gradient(90deg,rgba(35,8,21,.9) 0%,rgba(35,8,21,.56) 52%,rgba(35,8,21,.08) 100%),url('${images.road}')`,
+          }}
+        >
+          <div className="container project-detail-hero-content">
+            <div className="breadcrumbs">
+              <Link to="/">HOME</Link>
+              <span>/</span>
+              <Link to="/projects">PROJECTS</Link>
+              <span>/</span>
+              <span>REGIONAL ROAD IMPROVEMENT WORKS</span>
+            </div>
+            <Eyebrow light>PROJECT FEATURE</Eyebrow>
+            <h1>Regional Road Improvement Works</h1>
             <p>
-              The layout prioritises project storytelling without presenting unverified figures or
-              client claims. Once supplied, confirmed details can be added to the structured
-              information panel.
+              A coordinated road infrastructure project bringing together earthworks, drainage,
+              pavement and quality control.
             </p>
-            <h3 className="subhead">Scope of work</h3>
-            <ul className="check-list">
-              <li>Survey and site preparation</li>
-              <li>Earthworks and road formation</li>
-              <li>Drainage and associated structures</li>
-              <li>Pavement and finishing works</li>
-            </ul>
           </div>
-          <aside className="info-panel">
-            <h3>Project information</h3>
+        </section>
+        <section className="project-facts" aria-label="Project information">
+          <div className="container project-facts-grid">
             {[
-              ["Project name", "Regional Road Improvement Works"],
               ["Category", "Roads & Highways"],
               ["Location", "Available on request"],
               ["Client", "Available on request"],
               ["Status", "Available on request"],
               ["Duration", "Available on request"],
-            ].map((x) => (
-              <div key={x[0]}>
-                <span>{x[0]}</span>
-                <strong>{x[1]}</strong>
+            ].map(([label, value]) => (
+              <div className="project-fact" key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
               </div>
             ))}
-          </aside>
-        </div>
-      </section>
-      <Gallery images={[images.road, images.road2, images.excavator]} />
-      <section className="section surface">
-        <div className="container">
-          <SectionHead label="RELATED PROJECTS" title="More work from this discipline." />
-          <div className="project-grid">
-            {projects.slice(1, 4).map((p) => (
-              <ProjectCard key={p.title} project={p} />
-            ))}
           </div>
-        </div>
-      </section>
+        </section>
+        <section className="section project-overview">
+          <div className="container detail-grid">
+            <div className="project-story">
+              <SectionHead label="PROJECT OVERVIEW" title="Building a more dependable route." />
+              <p className="lead">
+                This reusable project profile is ready for approved project narrative, objectives
+                and scope information.
+              </p>
+              <p>
+                The layout prioritises project storytelling without presenting unverified figures
+                or client claims. Once supplied, confirmed details can be added to the structured
+                information panel.
+              </p>
+            </div>
+            <aside className="project-scope-card">
+              <Eyebrow>DELIVERY SCOPE</Eyebrow>
+              <h3>Work across the route.</h3>
+              <ul className="check-list">
+                <li>Survey and site preparation</li>
+                <li>Earthworks and road formation</li>
+                <li>Drainage and associated structures</li>
+                <li>Pavement and finishing works</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+        <Gallery images={[images.road, images.road2, images.excavator]} />
+        <section className="section surface">
+          <div className="container">
+            <SectionHead label="RELATED PROJECTS" title="More work from this discipline." />
+            <div className="project-grid">
+              {projects.slice(1, 4).map((p) => (
+                <ProjectCard key={p.title} project={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
     </Shell>
   );
 }

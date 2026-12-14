@@ -768,6 +768,103 @@ nav .nav-cta {
   font-size: 12px;
   font-weight: 600;
 }
+.project-detail-hero {
+  min-height: 590px;
+  background-size: cover;
+  background-position: center 54%;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+}
+.project-detail-hero-content {
+  padding: 70px 0 82px;
+}
+.project-detail-hero .breadcrumbs {
+  margin-bottom: 48px;
+}
+.project-detail-hero h1 {
+  max-width: 880px;
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+.project-detail-hero p {
+  max-width: 650px;
+  margin-top: 24px;
+  color: #f0e5e9;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.project-facts {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.project-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.project-fact {
+  min-height: 108px;
+  padding: 27px 24px;
+  border-left: 1px solid var(--line);
+}
+.project-fact:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.project-fact span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.project-fact strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+.project-overview {
+  background: #fff;
+}
+.project-detail-page .detail-grid {
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 100px;
+  align-items: center;
+}
+.project-story .section-head {
+  margin-bottom: 27px;
+}
+.project-story > p:not(.lead) {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.project-scope-card {
+  padding: 38px 40px;
+  background: var(--surface);
+  border-top: 3px solid var(--cyan);
+}
+.project-scope-card .eyebrow {
+  margin-bottom: 12px;
+}
+.project-scope-card h3 {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.project-scope-card .check-list {
+  margin-top: 22px;
+}
+.project-detail-page .gallery-section {
+  padding-top: 30px;
+}
+.project-detail-page .gallery {
+  height: 480px;
+  gap: 14px;
+}
 .gallery {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
@@ -1453,6 +1550,32 @@ footer {
   .hero {
     min-height: 390px;
   }
+  .project-detail-hero {
+    min-height: 520px;
+  }
+  .project-detail-hero-content {
+    padding: 55px 0 56px;
+  }
+  .project-detail-hero .breadcrumbs {
+    margin-bottom: 35px;
+  }
+  .project-detail-hero h1 {
+    font-size: clamp(44px, 8vw, 62px);
+  }
+  .project-facts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .project-fact,
+  .project-fact:first-child {
+    min-height: 96px;
+    padding: 22px 18px;
+    border-left: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .project-fact:nth-child(3n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
   .hero-inner {
     padding: 65px 0 45px;
   }
@@ -1484,6 +1607,16 @@ footer {
   .map-section .container {
     grid-template-columns: 1fr;
     gap: 35px;
+  }
+  .project-detail-page .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .project-detail-page .gallery-section {
+    padding-top: 0;
+  }
+  .project-detail-page .gallery {
+    height: auto;
   }
   .reverse-mobile > img {
     order: 2;
@@ -1592,6 +1725,45 @@ footer {
 @media (max-width: 480px) {
   .logo {
     min-width: auto;
+  }
+  .project-detail-hero {
+    min-height: 490px;
+    background-position: 58% center;
+  }
+  .project-detail-hero-content {
+    padding: 44px 0;
+  }
+  .project-detail-hero .breadcrumbs {
+    margin-bottom: 28px;
+    font-size: 8px;
+  }
+  .project-detail-hero h1 {
+    font-size: 42px;
+  }
+  .project-detail-hero p {
+    font-size: 14px;
+  }
+  .project-facts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-fact,
+  .project-fact:first-child {
+    min-height: 86px;
+    padding: 18px 12px;
+  }
+  .project-fact:nth-child(3n + 1) {
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+  }
+  .project-fact:nth-child(2n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .project-fact strong {
+    font-size: 11px;
+  }
+  .project-scope-card {
+    padding: 28px 24px;
   }
   .logo > span:last-child {
     display: none;
