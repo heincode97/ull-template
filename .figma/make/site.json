@@ -1,0 +1,10 @@
+{
+  "description": "Explore ULL Construction’s services, projects, equipment, partnerships, news, and publications, and connect with the team about infrastructure projects.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
